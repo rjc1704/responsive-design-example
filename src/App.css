@@ -1,0 +1,40 @@
+/* ──────────────────────────────────────────────
+   반응형 이미지 그리드 예시 (Grid + Media Query)
+   ──────────────────────────────────────────────
+   기준 브레이크포인트
+   - 데스크탑  : 1024px 이상  → 4열
+   - 태블릿    : 768px ~ 1023px → 2열
+   - 모바일    : 767px 이하    → 1열
+   ────────────────────────────────────────────── */
+
+.image-grid {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+
+  /* 기본(데스크탑): 4열 */
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.image-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 태블릿: 화면 너비 1023px 이하일 때 2열로 */
+@media (max-width: 1023px) {
+  .image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일: 화면 너비 767px 이하일 때 1열로 */
+@media (max-width: 767px) {
+  .image-grid {
+    grid-template-columns: 1fr;
+  }
+}
