@@ -1,34 +1,13 @@
-import { useState, useEffect } from "react";
+import { useMediaQuery } from "react-responsive";
 
-// 화면 너비 → 한 번에 가져올 개수
-function getPageSize(width) {
-  if (width >= 1024) return 4; // 데스크탑
-  if (width >= 768) return 2; // 태블릿
-  return 1; // 모바일
-}
-
-// 현재 화면 크기에 맞는 pageSize를 반환하는 커스텀 훅 (디바운싱 적용)
-// 리사이즈가 멈춘 뒤 300ms가 지나야 pageSize가 갱신됩니다.
+// 현재 화면 크기에 맞는 pageSize를 반환하는 커스텀 훅
+// react-responsive가 내부적으로 matchMedia를 사용하므로
+// 브레이크포인트를 넘을 때만 리렌더가 발생합니다.
 export function usePageSize() {
-  const [pageSize, setPageSize] = useState(() => getPageSize(window.innerWidth));
+  const isDesktop = useMediaQuery({ minWidth: 1024 });
+  const isTablet = useMediaQuery({ minWidth: 768 });
 
-  useEffect(() => {
-    let timerId;
-
-    function handleResize() {
-      clearTimeout(timerId);
-      timerId = setTimeout(() => {
-        setPageSize(getPageSize(window.innerWidth));
-      }, 300);
-    }
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      clearTimeout(timerId);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  return pageSize;
+  if (isDesktop) return 4; // 데스크탑
+  if (isTablet) return 2; // 태블릿
+  return 1; // 모바일
 }
