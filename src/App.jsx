@@ -1,12 +1,5 @@
-import { useWindowWidth } from "./hooks/useWindowWidth";
+import { usePageSize } from "./hooks/usePageSize";
 import "./App.css";
-
-// 화면 너비 → 한 번에 가져올 개수
-function getPageSize(width) {
-  if (width >= 1024) return 4; // 데스크탑
-  if (width >= 768) return 2; // 태블릿
-  return 1; // 모바일
-}
 
 const ALL_IMAGES = [
   "https://picsum.photos/id/1018/600/400",
@@ -20,10 +13,8 @@ const ALL_IMAGES = [
 ];
 
 export default function App() {
-  const width = useWindowWidth();
-  const pageSize = getPageSize(width);
-
-  const images = ALL_IMAGES.filter((_, idx) => idx < pageSize);
+  const pageSize = usePageSize();
+  const images = ALL_IMAGES.slice(0, pageSize);
 
   return (
     <ul className="image-grid">
